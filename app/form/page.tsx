@@ -610,6 +610,13 @@ function FormPageContent() {
     { make: "", model: "", year: "" },
   ]);
 
+  // ========== BOATS (optional, always shown) ==========
+  // Matched to U.S. Coast Guard boat recalls by make + model (+ model year).
+  const [boats, setBoats] = useState([
+    { make: "", model: "", year: "" },
+    { make: "", model: "", year: "" },
+  ]);
+
   // ========== PET ==========
   const [pets, setPets] = useState<string[]>([]);
   const [petsOther, setPetsOther] = useState("");
@@ -780,6 +787,19 @@ function FormPageContent() {
               make: v?.make || "",
               model: v?.model || "",
               year: v?.year != null ? String(v.year) : "",
+            };
+          }),
+        );
+      }
+
+      if (profile.boats?.length) {
+        setBoats(
+          Array.from({ length: Math.max(2, profile.boats.length) }, (_, i) => {
+            const b = profile.boats?.[i];
+            return {
+              make: b?.make || "",
+              model: b?.model || "",
+              year: b?.year != null ? String(b.year) : "",
             };
           }),
         );
@@ -1322,6 +1342,18 @@ function FormPageContent() {
         year: v.year ? parseInt(v.year) : null,
       }));
 
+    // Boats are optional: send only filled rows; an unreadable year is left out
+    const boatsArray = boats
+      .filter((b) => b.make.trim() || b.model.trim())
+      .map((b) => {
+        const y = parseInt(b.year);
+        return {
+          make: b.make.trim(),
+          model: b.model.trim(),
+          year: !isNaN(y) && y >= 1900 && y <= new Date().getFullYear() + 1 ? y : null,
+        };
+      });
+
     const sports = hasSports
       ? sportsActivities
           .filter((a) => a !== "Other")
@@ -1357,6 +1389,7 @@ function FormPageContent() {
       pets: petsList,
       children: childrenArray,
       vehicles: vehiclesArray,
+      boats: boatsArray,
       trackedUpcCodes: [],
       lifestyleNotes: null,
       // Always one of the backend Gender enum constants (uppercase).
@@ -1730,6 +1763,72 @@ function FormPageContent() {
                 ))}
               </div>
             )}
+
+            {/* Boats: optional, shown to everyone (boat owners may not tick a
+                category). Used for U.S. Coast Guard boat recall alerts. */}
+            <div id="section-boats" className="border-t pt-6 scroll-mt-28">
+              <h3 className="text-xl font-bold text-gray-800 mb-2">
+                Boats &amp; personal watercraft{" "}
+                <span className="text-sm font-normal text-gray-500">(optional)</span>
+              </h3>
+              <p className="text-xs text-gray-500 mb-3">
+                Own a boat, jet ski or other watercraft? Add it to get U.S. Coast
+                Guard recalls for your model. Leave blank if not.
+              </p>
+              {boats.map((b, idx) => (
+                <div key={idx} className="mb-3 p-3 bg-white/30 rounded-xl">
+                  <p className="text-sm font-semibold text-gray-700 mb-2">
+                    Boat {idx + 1}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input
+                      type="text"
+                      aria-label={`Boat ${idx + 1} make`}
+                      placeholder="Make (e.g. Sea-Doo)"
+                      value={b.make}
+                      onChange={(e) =>
+                        setBoats((prev) =>
+                          prev.map((boat, i) =>
+                            i === idx ? { ...boat, make: e.target.value } : boat,
+                          ),
+                        )
+                      }
+                      className="w-full min-w-0 px-3 py-2 rounded-lg bg-white/60 border border-gray-200"
+                    />
+                    <input
+                      type="text"
+                      aria-label={`Boat ${idx + 1} model`}
+                      placeholder="Model (e.g. GTX 170)"
+                      value={b.model}
+                      onChange={(e) =>
+                        setBoats((prev) =>
+                          prev.map((boat, i) =>
+                            i === idx ? { ...boat, model: e.target.value } : boat,
+                          ),
+                        )
+                      }
+                      className="w-full min-w-0 px-3 py-2 rounded-lg bg-white/60 border border-gray-200"
+                    />
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      aria-label={`Boat ${idx + 1} model year`}
+                      placeholder="Model year (e.g. 2022)"
+                      value={b.year}
+                      onChange={(e) =>
+                        setBoats((prev) =>
+                          prev.map((boat, i) =>
+                            i === idx ? { ...boat, year: e.target.value } : boat,
+                          ),
+                        )
+                      }
+                      className="w-full min-w-0 px-3 py-2 rounded-lg bg-white/60 border border-gray-200"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
 
             {selectedCategories.includes("Pet products (food, toys...)") && (
               <div className="border-t pt-6">

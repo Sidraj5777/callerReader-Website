@@ -148,6 +148,8 @@ export interface FetchedProfile {
   healthConditions?: string[];
   children?: { age: number; gender?: string | null; allergies: string | null }[];
   vehicles?: { make: string; model: string; year: number | null }[];
+  /** Boats / personal watercraft — matched to U.S. Coast Guard recalls */
+  boats?: { make: string | null; model: string | null; year: number | null }[];
   sportsActivities?: string[];
 }
 
