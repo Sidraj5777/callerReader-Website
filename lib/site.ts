@@ -27,7 +27,7 @@ export const LEGAL = {
   governingState: "the state in which Recall Radar is registered",
   // TODO: postal address for legal notices (optional but recommended)
   mailingAddress: "",
-  lastUpdated: "October 22, 2026",
+  lastUpdated: "December 19, 2026",
 } as const;
 
 /** "How we share information" -> "how-we-share-information" (used for section anchors) */

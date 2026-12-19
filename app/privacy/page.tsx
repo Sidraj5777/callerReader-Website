@@ -136,10 +136,28 @@ export default function PrivacyPage() {
         {
           title: "Cookies and tracking",
           content: (
-            <p>
-              We currently use browser local storage only to keep you logged in. We don&apos;t use advertising cookies. If
-              we add analytics or other tracking tools in the future, we&apos;ll update this policy first.
-            </p>
+            <>
+              <p>
+                We use browser local storage to keep you logged in and to remember your cookie choice. We don&apos;t use
+                advertising cookies.
+              </p>
+              <p>
+                <strong>Analytics (only if you accept).</strong> If you click &quot;Accept&quot; on our cookie banner, we
+                use Google Analytics to understand how visitors use the website, such as which pages are viewed, roughly
+                where visitors come from, and what device and browser they use. Google Analytics sets its own cookies
+                (named &quot;_ga&quot;) for this. We use it only to improve the site, not for advertising, and we
+                don&apos;t send it your household profile. If you click &quot;Reject&quot;, Google Analytics is not
+                loaded.
+              </p>
+              <p>
+                You can change your choice at any time with &quot;Cookie settings&quot; at the bottom of any page. You
+                can also opt out of Google Analytics on all websites with Google&apos;s{" "}
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+                  opt-out browser add-on
+                </a>
+                .
+              </p>
+            </>
           ),
         },
         {
